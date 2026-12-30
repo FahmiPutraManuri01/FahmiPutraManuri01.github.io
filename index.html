@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fahmi Putra Manuri | Portfolio</title>
+<style>
+  :root { --bg:#0c0f14; --card:#141922; --line:#252d3a; --text:#eef1f6; --muted:#98a3b5; --accent:#5eead4; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; line-height:1.6; }
+  main { max-width:880px; margin:0 auto; padding:0 20px 60px; }
+  header { min-height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+  img { width:104px; height:104px; border-radius:50%; border:2px solid var(--accent); }
+  h1 { font-size:clamp(2.2rem,7vw,3.8rem); line-height:1.15; margin:20px 0 8px; }
+  h2 { margin:56px 0 16px; }
+  p { color:var(--muted); }
+  .type { font-family:Consolas,monospace; color:var(--accent); min-height:1.6em; }
+  .btn { display:inline-block; margin:12px 12px 0 0; padding:10px 22px; border-radius:8px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:600; }
+  .btn.solid { background:var(--accent); color:var(--bg); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; transition:.25s; }
+  .card:hover { transform:translateY(-4px); border-color:var(--accent); }
+  .icon { font-size:2rem; }
+  .tag { font:0.8rem Consolas,monospace; color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <!-- Foto: hapus tanda komentar ini jika foto sudah siap
+    <img src="https://github.com/FahmiPutraManuri01.png" alt="Photo of Fahmi">
+    -->
+    <h1>Fahmi Putra Manuri</h1>
+    <div class="type">&gt; <span id="typed">Aspiring Developer</span>_</div>
+    <p>I learn by building: websites, games, apps, and a personal AI assistant.</p>
+    <div>
+      <a class="btn solid" href="#projects">View Projects</a>
+      <a class="btn" href="https://github.com/FahmiPutraManuri01">GitHub</a>
+    </div>
+  </header>
+
+  <h2 id="projects">Projects</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">🌐</div><h3>Portfolio Website</h3><p>This site, hosted on GitHub Pages.</p><span class="tag">HTML · CSS · JS</span></div>
+    <div class="card"><div class="icon">🎮</div><h3>Browser Game</h3><p>A small game to practice logic. Planned.</p><span class="tag">JavaScript</span></div>
+    <div class="card"><div class="icon">🤖</div><h3>AI Assistant</h3><p>A private assistant for daily use. Planned.</p><span class="tag">JavaScript · API</span></div>
+  </div>
+
+  <h2>Currently Learning</h2>
+  <p>HTML, CSS, JavaScript, Git and GitHub.</p>
+</main>
+<script>
+  const words = ["Aspiring Developer", "Web & Game Learner", "Curious about Security"];
+  const el = document.getElementById("typed");
+  let w = 0, i = words[0].length, deleting = true;
+  function type() {
+    i += deleting ? -1 : 1;
+    el.textContent = words[w].slice(0, i);
+    let delay = deleting ? 40 : 80;
+    if (!deleting && i === words[w].length) { deleting = true; delay = 1600; }
+    else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; }
+    setTimeout(type, delay);
+  }
+  setTimeout(type, 1600);
+</script>
+</body>
+</html>
